@@ -211,7 +211,7 @@ def _count_words(text: str) -> int:
     count = 0
     for token in text.split():
         cjk = len(_CJK_WORD_CHARS.findall(token))
-        count += cjk if cjk else 1
+        count += cjk + (1 if any(ch.isalnum() and not _CJK_WORD_CHARS.match(ch) for ch in token) else 0)
     return count
 
 
